@@ -1,8 +1,20 @@
 # Bank Application
 
+**Live demo:** <https://ataturhan21.github.io/Bank-Application/> (a recorded run of the server)
+
 [![Java tests](https://github.com/ataturhan21/Bank-Application/actions/workflows/java-tests.yml/badge.svg)](https://github.com/ataturhan21/Bank-Application/actions/workflows/java-tests.yml)
 
 A Java/Spring Boot learning project with a REST banking service and a command-line client. It demonstrates account operations, persistence, JMS notifications, Kafka publishing, and service-level logging.
+
+See [what is proven, and what is not](docs/what-is-proven.md).
+
+## Start with 1 command
+
+```bash
+./start.sh
+```
+
+It builds the server and starts it at `http://localhost:8080/accounts`, with a database and a message broker in memory. It needs [JDK 17](https://adoptium.net/temurin/releases/?version=17) and an internet connection for the libraries. `./start.sh --check` makes sample payments, compares the balances, and stops the server. On Windows, run it in Git Bash or WSL.
 
 ## Modules
 
@@ -14,9 +26,9 @@ A Java/Spring Boot learning project with a REST banking service and a command-li
 
 Both modules use Spring Boot 2.6.5. The server targets Java 17; the client targets Java 11. Use JDK 17 to work with both projects.
 
-## Local dependencies
+## Services for the full setup
 
-Start these services before running the demo:
+`./start.sh` needs none of these. The full setup, with the client and Kafka, uses:
 
 | Service | Default endpoint | Used by |
 | --- | --- | --- |
@@ -64,7 +76,7 @@ The client automatically creates sample accounts, performs deposits/withdrawals/
 | POST | `/accounts/create` | Create an account using `accountNumber` and `customerName` query parameters |
 | POST | `/accounts/operation` | Run `deposit`, `depositEuros`, `withdraw`, `withdrawEuros`, or `transferFunds` |
 
-Unknown accounts (including a missing transfer destination) return `404 Not Found`; an invalid amount, an unknown operation or a transfer without `toAccountNumber` returns `400 Bad Request`. For operation parameters, see [AccountController.java](BankRestServer/src/main/java/bank/controller/AccountController.java). Runtime integration requires the external services above; no end-to-end execution is claimed by this documentation update.
+Unknown accounts (including a missing transfer destination) return `404 Not Found`; an invalid amount, an unknown operation or a transfer without `toAccountNumber` returns `400 Bad Request`. For operation parameters, see [AccountController.java](BankRestServer/src/main/java/bank/controller/AccountController.java). `./start.sh --check` calls the create and operation paths; the client with Kafka has no recorded run.
 
 ## Copyright
 
