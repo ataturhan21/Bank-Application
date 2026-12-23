@@ -4,7 +4,7 @@
 
 [![Java tests](https://github.com/ataturhan21/Bank-Application/actions/workflows/java-tests.yml/badge.svg)](https://github.com/ataturhan21/Bank-Application/actions/workflows/java-tests.yml)
 
-A Java/Spring Boot learning project with a REST banking service and a command-line client. It demonstrates account operations, persistence, JMS notifications, Kafka publishing, and service-level logging.
+A Java/Spring Boot learning project with a REST banking service and a command-line client. It demonstrates account operations, persistence and service-level logging. Its code for JMS notifications and Kafka messages is [not proven yet](docs/what-is-proven.md#not-proven-yet).
 
 See [what is proven, and what is not](docs/what-is-proven.md).
 
@@ -21,7 +21,7 @@ It builds the server and starts it at `http://localhost:8080/accounts`, with a d
 | Module | Responsibility |
 | --- | --- |
 | [BankRestServer](BankRestServer/) | REST endpoints, account services, JPA persistence, and JMS integration |
-| [BankRestClient](BankRestClient/) | Calls the REST service and publishes account instructions to Kafka |
+| [BankRestClient](BankRestClient/) | Calls the REST service and holds the code that sends account instructions to Kafka ([not proven yet](docs/what-is-proven.md#not-proven-yet)) |
 | [Server tests](BankRestServer/src/test/java/) | Unit tests for the account domain model, DTOs and controller validation |
 
 Both modules use Spring Boot 2.6.5. The server targets Java 17; the client targets Java 11. Use JDK 17 to work with both projects.
@@ -65,7 +65,7 @@ Each module also includes a Maven wrapper, so Maven does not need to be installe
 
 3. Run `client.Application` from `BankRestClient` in your Java IDE, using that module's Maven classpath.
 
-The client automatically creates sample accounts, performs deposits/withdrawals/transfers, publishes Kafka messages, and prints account statements. Run it against disposable demo data.
+The client is written to create sample accounts, make deposits, withdrawals and transfers, send Kafka messages and print account statements; a run with all 3 servers is [not recorded yet](docs/what-is-proven.md#not-proven-yet). Run it against disposable demo data.
 
 ## REST entry points
 
